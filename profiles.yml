@@ -1,0 +1,12 @@
+glamira:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: glamira-p05-loclt
+      dataset: staging
+      location: asia-southeast1
+      threads: 4
+      job_retries: 1
+      priority: interactive

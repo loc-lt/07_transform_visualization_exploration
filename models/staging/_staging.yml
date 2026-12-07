@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_checkout_success
+    description: >
+      One checkout_success event. The raw email is hashed in this query and
+      the IP is used only to attach country, region and city. Neither column
+      is part of this view.
+    columns:
+      - name: event_id
+        description: glamira_raw._id of the surviving source event.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Store order id. Not unique. Identical retries share it.
+        tests:
+          - not_null
+      - name: email_hash
+        description: SHA256 hex of the email, or null when the event has none.
+      - name: cart_products
+        description: JSON array of line items, unchanged from raw.
+
+  - name: stg_products
+    description: Catalog attributes. collection_name is the design collection, not an event type.
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+      - name: catalog_price_amount
+        description: List price of the default configuration. Not the price the customer paid.

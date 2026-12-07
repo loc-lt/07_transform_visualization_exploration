@@ -1,0 +1,44 @@
+currency_symbol,store_country_code,currency_code,currency_name,display_symbol
+€,__ANY__,EUR,Euro,€
+£,__ANY__,GBP,Pound sterling,£
+CHF,__ANY__,CHF,Swiss franc,CHF
+AU $,__ANY__,AUD,Australian dollar,AU $
+CAD $,__ANY__,CAD,Canadian dollar,CAD $
+Kč,__ANY__,CZK,Czech koruna,Kč
+Ft,__ANY__,HUF,Hungarian forint,Ft
+zł,__ANY__,PLN,Polish zloty,zł
+MXN $,__ANY__,MXN,Mexican peso,MXN $
+SGD $,__ANY__,SGD,Singapore dollar,SGD $
+CLP,__ANY__,CLP,Chilean peso,CLP
+лв.,__ANY__,BGN,Bulgarian lev,лв.
+kn,__ANY__,HRK,Croatian kuna,kn
+NZD $,__ANY__,NZD,New Zealand dollar,NZD $
+₺,__ANY__,TRY,Turkish lira,₺
+COP $,__ANY__,COP,Colombian peso,COP $
+PEN S/.,__ANY__,PEN,Peruvian sol,PEN S/.
+₱,__ANY__,PHP,Philippine peso,₱
+ din.,__ANY__,RSD,Serbian dinar,din.
+₫,__ANY__,VND,Vietnamese dong,₫
+HKD $,__ANY__,HKD,Hong Kong dollar,HKD $
+Lei,__ANY__,RON,Romanian leu,Lei
+GTQ Q,__ANY__,GTQ,Guatemalan quetzal,GTQ Q
+USD $,__ANY__,USD,US dollar,$
+CRC ₡,__ANY__,CRC,Costa Rican colon,CRC ₡
+₹,__ANY__,INR,Indian rupee,₹
+UYU,__ANY__,UYU,Uruguayan peso,UYU
+BOB Bs,__ANY__,BOB,Boliviano,BOB Bs
+DOP $,__ANY__,DOP,Dominican peso,DOP $
+₲,__ANY__,PYG,Paraguayan guarani,₲
+د.ك.‏,__ANY__,KWD,Kuwaiti dinar,KWD
+R$,__ANY__,BRL,Brazilian real,R$
+kr,SE,SEK,Swedish krona,kr
+kr,DK,DKK,Danish krone,kr
+kr,NO,NOK,Norwegian krone,kr
+￥,JP,JPY,Japanese yen,¥
+￥,CN,CNY,Chinese yuan,¥
+$,US,USD,US dollar,$
+$,AR,ARS,Argentine peso,$
+$,HK,HKD,Hong Kong dollar,HK$
+__BLANK__,RO,RON,Romanian leu,Lei
+__BLANK__,AE,AED,UAE dirham,AED
+__BLANK__,ZA,ZAR,South African rand,R

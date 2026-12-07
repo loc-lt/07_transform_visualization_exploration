@@ -1,0 +1,193 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: One row per calendar day from the first checkout to the last. date_key is YYYYMMDD.
+    columns:
+      - name: date_key
+        description: Surrogate key, integer YYYYMMDD.
+        tests: [unique, not_null]
+      - name: date_day
+        description: Calendar date in UTC.
+        tests: [unique, not_null]
+      - name: is_weekend
+        description: True for Sunday and Saturday. BigQuery numbers those days 1 and 7.
+
+  - name: dim_product
+    description: >
+      Catalog product plus any product id that was sold and is missing from
+      the catalog. product_key -1 is the unknown member. collection_name is
+      the design collection (halo, and so on), not an event type.
+      catalog_price_amount is the list price, not the price on the order.
+    columns:
+      - name: product_key
+        tests: [unique, not_null]
+      - name: product_id
+        description: Natural key from the store. Null only on the unknown member.
+        tests: [unique]
+      - name: product_name
+        description: English name from the crawl, or Unknown product.
+      - name: is_in_catalog
+        description: False when the id was seen on an order and the crawl has no row.
+      - name: is_not_found
+        description: True when the store no longer sells this product.
+
+  - name: dim_customer
+    description: >
+      One buyer. A logged-in buyer is one user_id_db. A guest is one device,
+      and the device id is not stored here. email_hash is SHA256 hex. The
+      address itself is not in this dataset.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+      - name: customer_id
+        description: user_id_db. Null for a guest.
+      - name: is_guest
+        description: True when the order had no logged-in user id.
+      - name: has_email
+        description: True when at least one order carried an email address.
+      - name: email_hash
+        description: SHA256 of the email. Not reversible from the mart. Null when has_email is false.
+
+  - name: dim_location
+    description: >
+      Customer place from IP2Location DB3 (country, region, city). The IP
+      address is not stored. location_key -1 means the lookup was not ok.
+      City is approximate; the BIN is dated 2016-11-29.
+    columns:
+      - name: location_key
+        tests: [unique, not_null]
+      - name: country_code
+        description: ISO-2 code. Null on the unknown member.
+      - name: country_name
+      - name: region_name
+      - name: city_name
+
+  - name: dim_store
+    description: One row per store_id. Country comes from the host that produced the most checkouts, not from the customer IP.
+    columns:
+      - name: store_key
+        tests: [unique, not_null]
+      - name: store_id
+        description: Natural key. Null only on the unknown member.
+        tests: [unique]
+      - name: store_host
+      - name: store_country_code
+        description: Country of the shop, from the host suffix.
+      - name: store_country_name
+
+  - name: dim_device
+    description: How the order was placed, parsed from the user agent. The raw user agent string is not stored.
+    columns:
+      - name: device_key
+        tests: [unique, not_null]
+      - name: device_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["desktop", "mobile", "tablet", "unknown"]
+      - name: os_name
+      - name: browser_name
+
+  - name: dim_currency
+    description: Currency of the line price. Amounts in different codes are not convertible here.
+    columns:
+      - name: currency_key
+        tests: [unique, not_null]
+      - name: currency_code
+        description: ISO-like code (EUR, GBP, SEK). UNKNOWN would mean the symbol map missed a value.
+        tests: [unique, not_null]
+      - name: currency_name
+      - name: currency_symbol
+        description: Symbol shown on the order, such as € or kr.
+
+  - name: fact_sales_order_detail
+    description: >
+      One row per line item of a checkout_success order. Grain is the
+      surviving event plus the line number. Identical cart retries of the
+      same order_id are removed before this table is built. sales_amount is
+      unit_price times order_qty in currency_code. Do not sum sales_amount
+      across currency_code.
+    columns:
+      - name: order_line_key
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+      - name: order_line_number
+        description: Position of the line inside the cart, starting at 1.
+        tests: [not_null]
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: location_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_key
+      - name: store_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_key
+      - name: device_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_device')
+                field: device_key
+      - name: currency_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_currency')
+                field: currency_key
+      - name: order_qty
+        description: Units on the line. Source field cart_products.amount.
+        tests: [not_null]
+      - name: unit_price
+        description: Price of one unit, parsed from the cart string, in currency_code. Null when the source price was blank.
+      - name: sales_amount
+        description: unit_price multiplied by order_qty. Null when unit_price is null. Not converted to a single currency.
+      - name: is_price_missing
+        description: True when the cart line had an empty price. That line is kept and adds nothing to revenue.
+      - name: is_zero_price
+        description: True when the parsed unit price is zero.
+      - name: option_description
+        description: Alloy and stone labels on the line, joined with " / ".
+      - name: order_at
+        description: Event timestamp in UTC.
+        tests: [not_null]
+      - name: order_date
+        description: UTC date of order_at. Partition column.
+        tests: [not_null]
+      - name: currency_code
+        description: Degenerate copy of dim_currency.currency_code so a query can filter without a join.
+        tests: [not_null]
+      - name: source_event_id
+        description: glamira_raw._id of the event kept after retry collapse.
+        tests: [not_null]

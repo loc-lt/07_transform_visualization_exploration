@@ -1,0 +1,37 @@
+name: glamira_warehouse
+version: "1.0.0"
+config-version: 2
+profile: glamira
+require-dbt-version: [">=1.8.0", "<2.0.0"]
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  glamira_warehouse:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: view
+    mart:
+      +schema: mart
+      +materialized: table
+      fact_sales_order_detail:
+        +partition_by:
+          field: order_date
+          data_type: date
+          granularity: day
+        +cluster_by: ["currency_code", "product_key"]
+
+seeds:
+  glamira_warehouse:
+    +schema: core
+    +quote_columns: false

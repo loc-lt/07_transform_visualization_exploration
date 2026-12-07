@@ -1,0 +1,54 @@
+host_suffix,country_code,country_name
+.com.au,AU,Australia
+.co.uk,GB,United Kingdom
+.com.mx,MX,Mexico
+.co.nz,NZ,New Zealand
+.co.za,ZA,South Africa
+.com.tr,TR,Turkey
+.com.pe,PE,Peru
+.com.co,CO,Colombia
+.com.ph,PH,Philippines
+.com.gt,GT,Guatemala
+.com.ar,AR,Argentina
+.com.mt,MT,Malta
+.co.cr,CR,Costa Rica
+.com.ec,EC,Ecuador
+.com.br,BR,Brazil
+.com.kw,KW,Kuwait
+.com.pr,PR,Puerto Rico
+.com,US,United States
+.de,DE,Germany
+.fr,FR,France
+.nl,NL,Netherlands
+.se,SE,Sweden
+.it,IT,Italy
+.ch,CH,Switzerland
+.dk,DK,Denmark
+.ro,RO,Romania
+.ca,CA,Canada
+.cz,CZ,Czechia
+.at,AT,Austria
+.hu,HU,Hungary
+.be,BE,Belgium
+.ie,IE,Ireland
+.pl,PL,Poland
+.no,NO,Norway
+.sk,SK,Slovakia
+.pt,PT,Portugal
+.cl,CL,Chile
+.lt,LT,Lithuania
+.sg,SG,Singapore
+.bg,BG,Bulgaria
+.hr,HR,Croatia
+.ee,EE,Estonia
+.si,SI,Slovenia
+.ae,AE,United Arab Emirates
+.lv,LV,Latvia
+.fi,FI,Finland
+.rs,RS,Serbia
+.hk,HK,Hong Kong
+.vn,VN,Vietnam
+.md,MD,Moldova
+.in,IN,India
+.jp,JP,Japan
+.cn,CN,China

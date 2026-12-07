@@ -1,0 +1,11 @@
+[project]
+name = "glamira-warehouse"
+version = "0.1.0"
+description = "Project 07 dimensional model on the Project 06 BigQuery raw layer"
+requires-python = ">=3.12"
+dependencies = [
+    "dbt-bigquery>=1.8.0,<2",
+]
+
+[tool.uv]
+package = false

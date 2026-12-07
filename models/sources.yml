@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Project 06 raw layer. One dataset, three tables, no transformation.
+      email_address and ip stay in this dataset. Downstream models must not
+      publish those columns.
+    database: glamira-p05-loclt
+    schema: raw
+    tables:
+      - name: glamira_raw
+        description: One row per behaviour event. collection is the event type.
+        columns:
+          - name: _id
+            description: Source ObjectId hex.
+          - name: collection
+            description: Event type. checkout_success is the sales fact source.
+          - name: email_address
+            description: PII. Hash inside the checkout model. Do not select the value.
+          - name: ip
+            description: Client IP. Join key to ip_geo only. Do not select it downstream.
+          - name: cart_products
+            description: JSON array of checkout line items.
+      - name: products
+        description: One row per product id crawled from the store JSON endpoint.
+      - name: ip_geo
+        description: One row per IP. Country, region and city from IP2Location DB3.

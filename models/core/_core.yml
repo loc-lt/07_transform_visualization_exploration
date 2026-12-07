@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_store
+    description: One row per store_id, plus a sentinel row store_key = -1.
+    columns:
+      - name: store_key
+        tests:
+          - unique
+          - not_null
+      - name: store_id
+        tests:
+          - unique
+
+  - name: int_checkout_event
+    description: >
+      checkout_success with identical retries removed. Two events that share
+      an order_id and the same cart JSON collapse to the earliest event.
+      A repeated order_id with a different cart is kept.
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: cart_fingerprint
+        description: SHA256 of the cart JSON. Used to prove retries were collapsed.
+
+  - name: int_checkout_line
+    description: One row per line item on a deduplicated checkout event. Prices are numeric and still in the original currency.
+    columns:
+      - name: order_line_key
+        tests:
+          - unique
+          - not_null
+      - name: order_qty
+        tests:
+          - not_null
+      - name: unit_price
+        description: Null only when the cart string had no price.
+      - name: sales_amount
+        description: Null when unit_price is null. Otherwise unit_price times order_qty.
+      - name: is_price_missing
+        description: True when the line had an empty price string.
+      - name: currency_code
+        tests:
+          - not_null
